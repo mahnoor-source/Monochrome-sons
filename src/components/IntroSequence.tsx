@@ -8,7 +8,7 @@ interface IntroSequenceProps {
   isReplay?: boolean;
 }
 
-const TOTAL_DURATION_SEC = 30;
+const TOTAL_DURATION_SEC = 15;
 
 export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
   const [secondsLeft, setSecondsLeft] = useState(TOTAL_DURATION_SEC);
@@ -382,7 +382,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800/80 pt-4 text-[10px] font-mono tracking-[0.3em] text-zinc-400 uppercase">
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#FFFFFF] animate-pulse" />
-          <span>CINEMATIC VAULT REVEAL &bull; 30 SECONDS EXPERIENCE</span>
+          <span>CINEMATIC VAULT REVEAL &bull; 15 SECONDS EXPERIENCE</span>
         </div>
 
         {/* 30-Second Metallic Progress Bar */}
