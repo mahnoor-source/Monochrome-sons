@@ -1,0 +1,6 @@
+{
+  "name": "Monochrome Sons",
+  "description": "Luxury watch e-commerce experience with monochrome steel aesthetic, cinematic intro, floating 3D watch cards, and curated collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
