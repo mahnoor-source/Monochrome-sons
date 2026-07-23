@@ -36,9 +36,9 @@ export const ThreeWatchCanvas: React.FC<ThreeWatchCanvasProps> = ({
     // 1. Scene setup
     const scene = new THREE.Scene();
 
-    // 2. Camera setup
+    // 2. Camera setup - Positioned to ensure entire watch & straps fit 100% in view
     const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.5);
+    camera.position.set(0, 0, 8.8);
 
     // 3. Renderer
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -254,6 +254,9 @@ export const ThreeWatchCanvas: React.FC<ThreeWatchCanvasProps> = ({
     }
 
     scene.add(watchGroup);
+
+    // Scale group to guarantee 100% full watch and strap visibility
+    watchGroup.scale.set(0.85, 0.85, 0.85);
 
     // Default slight angle tilt for 3D realism
     watchGroup.rotation.x = -0.3;

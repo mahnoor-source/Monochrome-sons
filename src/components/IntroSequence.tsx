@@ -8,7 +8,7 @@ interface IntroSequenceProps {
   isReplay?: boolean;
 }
 
-const TOTAL_DURATION_SEC = 15;
+const TOTAL_DURATION_SEC = 10;
 
 export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
   const [secondsLeft, setSecondsLeft] = useState(TOTAL_DURATION_SEC);
@@ -32,12 +32,12 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       setLoadingPercent(progress);
       setSecondsLeft(remainingSec);
 
-      // Phase transitions based on 30s timeline
-      if (progress < 18) {
+      // Phase transitions based on 10s timeline
+      if (progress < 25) {
         setPhase('loader');
-      } else if (progress >= 18 && progress < 48) {
+      } else if (progress >= 25 && progress < 55) {
         setPhase('warrior');
-      } else if (progress >= 48 && progress < 80) {
+      } else if (progress >= 55 && progress < 80) {
         setPhase('editorial');
       } else {
         setPhase('assembly');
@@ -301,29 +301,29 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
 
       {/* CENTER STAGE: Dark Armored Warrior & Giant Editorial Vertical Text */}
       <div className="relative z-20 flex-1 flex flex-col justify-center items-center my-4 overflow-hidden">
-        {/* Background Dark Armored Warrior Reveal */}
-        <AnimatePresence mode="wait">
-          {(phase === 'warrior' || phase === 'editorial') && (
+        {/* Background Dark Armored Warrior / Armed Men Reveal */}
+        <AnimatePresence>
+          {phase !== 'loader' && (
             <motion.div
               key="warrior-layer"
-              initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 0.65, scale: 1 }}
+              initial={{ opacity: 0, scale: 1.15 }}
+              animate={{ opacity: 0.85, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 2.5 }}
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              transition={{ duration: 1.5 }}
+              className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none"
             >
               <img
                 src={HERO_IMAGES.warrior}
-                alt="Dark Armored Steel Knight"
+                alt="Dark Armored Steel Guard & Warrior"
                 referrerPolicy="no-referrer"
-                className="h-[75vh] w-auto object-cover filter contrast-150 brightness-75 saturate-50 drop-shadow-[0_0_50px_rgba(0,0,0,0.9)]"
+                className="h-[75vh] w-auto max-w-full object-cover filter contrast-125 brightness-90 saturate-80 drop-shadow-[0_0_60px_rgba(255,255,255,0.15)] rounded-2xl"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B0E] via-transparent to-[#0A0B0E]" />
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Phase 3: Giant Vertical Editorial Menu */}
+        {/* Phase 3: Giant Vertical Editorial Menu & Assembly */}
         <AnimatePresence mode="wait">
           {phase === 'editorial' && (
             <motion.div
@@ -332,7 +332,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -40 }}
               transition={{ duration: 1.2, ease: 'easeOut' }}
-              className="relative z-30 flex flex-col items-center sm:items-start space-y-3 sm:space-y-4 text-center sm:text-left max-w-2xl mt-24"
+              className="relative z-30 flex flex-col items-center sm:items-start space-y-3 sm:space-y-4 text-center sm:text-left max-w-2xl mt-12 bg-black/70 backdrop-blur-md p-6 rounded-2xl border border-zinc-800"
             >
               {[
                 { label: 'COMMERCIAL WORKS', sub: '01 FEATURED TIMEPIECES' },
@@ -347,7 +347,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
                   transition={{ duration: 0.8, delay: idx * 0.15 }}
                   className="group cursor-pointer flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6"
                 >
-                  <span className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-serif tracking-tight text-white group-hover:text-slate-200 transition-colors uppercase bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-white to-slate-400">
+                  <span className="text-2xl sm:text-4xl lg:text-5xl font-extrabold font-serif tracking-tight text-white group-hover:text-slate-200 transition-colors uppercase bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-white to-slate-400">
                     {item.label}
                   </span>
                   <span className="text-xs font-mono tracking-widest text-zinc-400 group-hover:text-slate-300 uppercase">
@@ -365,7 +365,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
               initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px)' }}
               animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               transition={{ duration: 1.5 }}
-              className="relative z-30 text-center space-y-6 mt-20"
+              className="relative z-30 text-center space-y-6 mt-12 bg-black/70 backdrop-blur-md px-10 py-8 rounded-3xl border border-zinc-700/80 shadow-2xl"
             >
               <h1 className="text-4xl sm:text-7xl font-extrabold tracking-[0.3em] font-serif uppercase text-white bg-clip-text text-transparent bg-gradient-to-b from-slate-100 via-white to-slate-400 drop-shadow-[0_20px_40px_rgba(255,255,255,0.2)]">
                 MONOCHROME SONS
@@ -382,7 +382,7 @@ export const IntroSequence: React.FC<IntroSequenceProps> = ({ onComplete }) => {
       <div className="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800/80 pt-4 text-[10px] font-mono tracking-[0.3em] text-zinc-400 uppercase">
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#FFFFFF] animate-pulse" />
-          <span>CINEMATIC VAULT REVEAL &bull; 15 SECONDS EXPERIENCE</span>
+          <span>CINEMATIC VAULT REVEAL &bull; 10 SECONDS EXPERIENCE</span>
         </div>
 
         {/* 30-Second Metallic Progress Bar */}

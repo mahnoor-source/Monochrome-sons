@@ -1,10 +1,14 @@
 import { Watch } from '../types';
+import warriorImg from '../assets/images/monochrome_warrior_hero_1784741573420.jpg';
+import menImg from '../assets/images/men_collection_hero_1784741590646.jpg';
+import womenImg from '../assets/images/women_collection_hero_1784741605842.jpg';
+import coupleImg from '../assets/images/couple_collection_hero_1784741623689.jpg';
 
 export const HERO_IMAGES = {
-  warrior: '/src/assets/images/monochrome_warrior_hero_1784741573420.jpg',
-  men: '/src/assets/images/men_collection_hero_1784741590646.jpg',
-  women: '/src/assets/images/women_collection_hero_1784741605842.jpg',
-  couple: '/src/assets/images/couple_collection_hero_1784741623689.jpg',
+  warrior: warriorImg,
+  men: menImg,
+  women: womenImg,
+  couple: coupleImg,
 };
 
 export const WATCHES: Watch[] = [
